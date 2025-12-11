@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Admission Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Main Content Area (2/3 width when chat open) -->
+        <div class="main-content" id="mainContent">
+            <div class="container">
+                <header>
+                    <h1>🎓 College Admission Predictor</h1>
+                    <p>Find your dream college based on TNEA cutoff trends.</p>
+                </header>
+
+                <main>
+                    <section class="filters-section">
+                        <div class="card">
+                            <h2>Find My College</h2>
+                            <form id="searchForm">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="cutoff">Cutoff Score</label>
+                                        <input type="number" id="cutoff" step="0.01" min="0" max="200"
+                                            placeholder="e.g. 185.5" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="category">Category</label>
+                                        <select id="category" required>
+                                            <!-- Populated by JS -->
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="college">College (Optional)</label>
+                                        <select id="college">
+                                            <option value="">All Colleges</option>
+                                            <!-- Populated by JS -->
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="department">Department (Optional)</label>
+                                        <select id="department">
+                                            <option value="">All Departments</option>
+                                            <!-- Populated by JS -->
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="year">Year (Optional)</label>
+                                        <select id="year">
+                                            <option value="">All Years</option>
+                                            <!-- Populated by JS -->
+                                        </select>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn-primary">Search Colleges</button>
+                            </form>
+                        </div>
+                    </section>
+
+                    <section class="results-section">
+                        <div id="resultsContainer" class="card hidden">
+                            <h2>Prediction Results</h2>
+                            <div class="results-grid">
+                                <div class="result-column" id="col-easy">
+                                    <h3 class="header-easy">Easy to Get</h3>
+                                    <div class="results-list" id="easyList"></div>
+                                </div>
+                                <div class="result-column" id="col-maybe">
+                                    <h3 class="header-maybe">May Be Get</h3>
+                                    <div class="results-list" id="maybeList"></div>
+                                </div>
+                                <div class="result-column" id="col-rare">
+                                    <h3 class="header-rare">Rare to Get</h3>
+                                    <div class="results-list" id="rareList"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </main>
+            </div>
+
+            <!-- Chat Trigger Button -->
+            <button id="chatToggle" class="chat-toggle">💬 AI Assistant</button>
+        </div>
+
+        <!-- Chat Sidebar Area (1/3 width) -->
+        <aside class="chat-sidebar" id="chatSidebar">
+            <div class="chat-header">
+                <h3>AI Counselor</h3>
+                <button id="chatClose">×</button>
+            </div>
+            <div id="chatMessages" class="chat-messages">
+                <div class="message bot">Hello! I am your AI admission counselor. I can help you analyze trends,
+                    interpret results, and guide your choices. How can I assist you today?</div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="userMessage" placeholder="Ask about admission chances..." autocomplete="off">
+                <button id="sendMessage">➤</button>
+            </div>
+        </aside>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>
